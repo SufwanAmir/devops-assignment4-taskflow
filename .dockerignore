@@ -1,0 +1,7 @@
+.git
+.gitignore
+.gitattributes
+k8s
+Jenkinsfile
+README.md
+Dockerfile

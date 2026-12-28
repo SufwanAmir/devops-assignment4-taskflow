@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+*.pem
+*secret*.yaml
+!k8s/db-secret.example.yaml
