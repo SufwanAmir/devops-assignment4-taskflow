@@ -58,6 +58,11 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
+          # Keep serving for 5 s while the Service stops sending traffic to this pod.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
           # /health is not delayed, so an injected delay slows only the home page.
           readinessProbe:
             httpGet:

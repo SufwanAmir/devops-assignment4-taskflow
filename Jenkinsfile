@@ -42,8 +42,8 @@ pipeline {
                                                   passwordVariable: 'DOCKER_TOKEN')]) {
                     sh '''
                         echo "$DOCKER_TOKEN" | docker login -u "$DOCKER_USER" --password-stdin
-                        docker push "$IMAGE:$TAG"
-                        docker push "$IMAGE:latest"
+                        docker push --quiet "$IMAGE:$TAG"
+                        docker push --quiet "$IMAGE:latest"
                     '''
                 }
             }
@@ -61,7 +61,7 @@ pipeline {
 
         stage('Verify') {
             steps {
-                sh 'curl --fail --silent --show-error --max-time 30 -o /dev/null -w "Home page: HTTP %{http_code} in %{time_total}s\\n" http://localhost:30080/'
+                sh 'curl --fail --silent --show-error --max-time 30 --retry 5 --retry-delay 2 --retry-all-errors -o /dev/null -w "Home page: HTTP %{http_code} in %{time_total}s\\n" http://localhost:30080/'
             }
         }
     }
